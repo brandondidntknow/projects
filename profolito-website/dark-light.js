@@ -31,5 +31,5 @@ function lightFunction () {
 
 //grabs button 
 const btn = document.querySelector('button');
-
+// execute lightFuction with onclick property  aka event listener for on click
 btn.onclick = lightFunction;
