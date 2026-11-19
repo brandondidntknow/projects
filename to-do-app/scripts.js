@@ -5,6 +5,47 @@ const taskInput = document.getElementById('task-input');
 const doneList = document.getElementById('done-list');
 const taskList = document.getElementById('task-list');
 const bntSubmit = document.getElementById("submit-btn");
+//localstorage array intialization
+let taskData;
+
+//functions
+
+// saves changes to tasks (reading,writing,deleting)
+function saveTasks () {
+    localStorage.setItem('taskData',JSON.stringify(taskData));
+}
+// turns TaskData into a list item on the screen
+function renderTasks () {
+    // clear both list
+    taskList.innerHTML = "";
+    doneList.innerHTML = "";
+
+    // for each item build li , with task text and give it a button
+    taskData.forEach(task => { 
+        // create list item
+        let newList = document.createElement('li');
+
+        // giving it input value
+        newList.textContent = task.text;
+        // where the task goes into
+        if (task.done === true) {
+            doneList.appendChild(newList); // done list
+        }
+        else {
+            taskList.append(newList); // task list
+        }
+    });
+
+    
+}
+//localstorage array intialization
+// check any localstorage is avaliable 
+if (localStorage.getItem('taskData') === null) {
+    taskData = [];
+}
+else {
+    taskData = JSON.parse(localStorage.getItem('taskData'));
+}
 
 // adds list item into taskList (event-based)
 taskForm.addEventListener('submit', (event) => {
