@@ -1,0 +1,200 @@
+/* Set the default font, text color, and page background color */
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #172554;
+  background: #eef5ff;
+}
+
+/* Include padding and borders in each element's total width and height */
+* {
+  box-sizing: border-box;
+}
+
+/* Center the app and add a soft blue background */
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 20px;
+  background:
+    radial-gradient(ellipse at 15% 10%, #dbeafe 0, transparent 38%),
+    linear-gradient(145deg, #f8fbff, #eaf2ff);
+}
+
+/* Style the app title */
+h1 {
+  margin: 0 0 28px;
+  text-align: center;
+  color: #153567;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+/* Lay out the search form and forecast cards in a centered grid */
+#display-area {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Place the search form across the full width above the forecast cards */
+#city-search-form {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 12px;
+  align-items: center;
+  width: min(100%, 560px);
+  margin: 0 auto 8px;
+}
+
+/* Put the form label above the input */
+#city-search-form label {
+  grid-column: 1 / -1;
+  color: #334e78;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+/* Style the city input */
+#city-search-form input {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #c6d7ef;
+  border-radius: 14px;
+  background: #fff;
+  color: #172554;
+  font: inherit;
+  box-shadow: 0 4px 14px rgb(36 72 120 / 7%);
+}
+
+/* Make it clear when the input is focused */
+#city-search-form input:focus {
+  outline: 3px solid #bfdbfe;
+  border-color: #4f8ee8;
+}
+
+/* Style the form's submit button */
+#city-search-form button {
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: #2453a4;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgb(37 83 164 / 20%);
+}
+
+/* Darken the button when the pointer is over it */
+#city-search-form button:hover {
+  background: #193f83;
+}
+
+/* Show a visible focus outline for keyboard users */
+#city-search-form button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* Give each forecast day its own card */
+#display-area > div {
+  min-width: 0;
+  padding: 20px 16px;
+  border: 1px solid rgb(195 213 239 / 80%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 88%);
+  box-shadow: 0 12px 30px rgb(34 67 112 / 9%);
+  text-align: center;
+}
+
+/* Highlight the first forecast card */
+#display-area > div:first-of-type {
+  color: #fff;
+  border: 0;
+  background: linear-gradient(155deg, #3478d4, #2453a4);
+  box-shadow: 0 14px 32px rgb(37 83 164 / 24%);
+}
+
+/* Remove default paragraph spacing inside forecast cards */
+#display-area > div p {
+  margin: 0;
+}
+
+/* Style the date or day name */
+#display-area > div p:first-child {
+  margin-bottom: 16px;
+  color: #486184;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Use a lighter date color on the highlighted card */
+#display-area > div:first-of-type p:first-child {
+  color: #dbeafe;
+}
+
+/* Style the temperature */
+#display-area > div p:nth-child(2) {
+  margin-bottom: 14px;
+  color: #173968;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+/* Use white temperature text on the highlighted card */
+#display-area > div:first-of-type p:nth-child(2) {
+  color: #fff;
+}
+
+/* Style the rain probability */
+#display-area > div p:nth-child(3) {
+  padding-top: 12px;
+  border-top: 1px solid #e4edf8;
+  color: #56708f;
+  font-size: 0.9rem;
+}
+
+/* Use lighter rain text and divider on the highlighted card */
+#display-area > div:first-of-type p:nth-child(3) {
+  border-color: rgb(255 255 255 / 25%);
+  color: #e5efff;
+}
+
+/* Switch to two forecast columns on medium screens */
+@media (max-width: 760px) {
+  #display-area {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Let the highlighted card span both columns */
+  #display-area > div:first-of-type {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Stack the form controls and tighten spacing on small screens */
+@media (max-width: 420px) {
+  body {
+    padding: 32px 16px;
+  }
+
+  #display-area {
+    gap: 12px;
+  }
+
+  #city-search-form {
+    grid-template-columns: 1fr;
+  }
+
+  #city-search-form button {
+    width: 100%;
+  }
+
+  #display-area > div {
+    padding: 18px 12px;
+  }
+}
