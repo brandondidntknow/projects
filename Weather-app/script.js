@@ -47,38 +47,38 @@ let weather = [
 function renderWeather() {
   // update weather data in the DOM
 
-  // check the day property of each weather object and update the corresponding DOM elements
-  weather.forEach((dayWeather) => {
-    if (dayWeather.day === "current") {
-      currentDay.textContent = dayWeather.day;
-      currentTemp.textContent = dayWeather.temp;
-      currentRain.textContent = dayWeather.rain;
-    }
-    if (dayWeather.day === "next") {
-    nextDay.textContent = dayWeather.day;
-    nextTemp.textContent = dayWeather.temp;
-    nextRain.textContent = dayWeather.rain;
-  }
+  // weather for each function to update the DOM elements based on the day property
+    weather.forEach((dayWeather, index) => {
+      if (index === 0) {
+        currentDay.textContent = dayWeather.day;
+        currentTemp.textContent = `Temp: ${dayWeather.temp}°F`;
+        currentRain.textContent = `Rain: ${dayWeather.rain}%`;
+      }
+        if (index === 1) {
+        nextDay.textContent = dayWeather.day;
+        nextTemp.textContent = `Temp: ${dayWeather.temp}°F`;
+        nextRain.textContent = `Rain: ${dayWeather.rain}%`;
+      }
+      if (index === 2) {
+        day3Day.textContent = dayWeather.day;
+        day3Temp.textContent = `Temp: ${dayWeather.temp}°F`;
+        day3Rain.textContent = `Rain: ${dayWeather.rain}%`;
+      }
 
-   if (dayWeather.day === "day3") {
-    day3Day.textContent = dayWeather.day;
-    day3Temp.textContent = dayWeather.temp;
-    day3Rain.textContent = dayWeather.rain;
-  }
+      if (index === 3) {
+        day4Day.textContent = dayWeather.day;
+        day4Temp.textContent = `Temp: ${dayWeather.temp}°F`;
+        day4Rain.textContent = `Rain: ${dayWeather.rain}%`;
+      }
 
-   if (dayWeather.day === "day4") {
-    day4Day.textContent = dayWeather.day;
-    day4Temp.textContent = dayWeather.temp;
-    day4Rain.textContent = dayWeather.rain;
+      if (index === 4) {
+        day5Day.textContent = dayWeather.day;
+        day5Temp.textContent = `Temp: ${dayWeather.temp}°F`;
+        day5Rain.textContent = `Rain: ${dayWeather.rain}%`;
+      }
+    
+})
   }
-
-   if (dayWeather.day === "day5") {
-    day5Day.textContent = dayWeather.day;
-    day5Temp.textContent = dayWeather.temp;
-    day5Rain.textContent = dayWeather.rain;
-  }
-}) 
-}
 
 // grab form and city input elements city input already defined above
 const citySearchForm = document.getElementById("city-search-form");
@@ -91,6 +91,7 @@ citySearchForm.addEventListener("submit", async (event) => {
   const cityName = cityInput.value.trim();
   try {
     const forecast = await getWeatherForCity(cityName);
+    console.log(forecast[0]);
     weather = forecast;
     renderWeather();
   }
