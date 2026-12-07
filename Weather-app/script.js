@@ -1,40 +1,43 @@
-// grab DOM elements
+// Get references to elements in the page
 
-//display area
+// Main display area
 const displayArea = document.getElementById("display-area");
 
-//city input
+// City search input
 const cityInput = document.getElementById("city-input");
 
-//current weather elements
+// City search pending Status message
+const statusMessage = document.getElementById("status-message");
+
+// City search submit button
+const submitButton = document.getElementById("submit-btn");
+
+// Elements for the first forecast card
 const currentDay = document.getElementById("current-day");
 const currentTemp = document.getElementById("current-day-temp");
 const currentRain = document.getElementById("current-day-rain");
 
-//next day elements
+// Elements for the second forecast card
 const nextDay = document.getElementById("next-day");
 const nextTemp = document.getElementById("next-temp");
 const nextRain = document.getElementById("next-rain");
 
-// day 3
+// Elements for the third forecast card
 const day3Day = document.getElementById("day3-day");
 const day3Temp = document.getElementById("day3-temp");
 const day3Rain = document.getElementById("day3-rain");
 
-// day 4
+// Elements for the fourth forecast card
 const day4Day = document.getElementById("day4-day");
 const day4Temp = document.getElementById("day4-temp");
 const day4Rain = document.getElementById("day4-rain");
 
-// day 5
+// Elements for the fifth forecast card
 const day5Day = document.getElementById("day5-day");
 const day5Temp = document.getElementById("day5-temp");
 const day5Rain = document.getElementById("day5-rain");
 
-//state variables
-
-//weather array of day objects
-
+// Placeholder forecast data shown before a city is searched
 let weather = [
   { day: "current", temp: 0, rain: 50 },
   { day: "next", temp: 0, rain: 50 },
@@ -42,65 +45,74 @@ let weather = [
   { day: "day4", temp: 5, rain: 50 },
   { day: "day5", temp: 0, rain: 50 },
 ];
+// weatherCards array and points to dom elements
+const weatherCards = [
+  {day: currentDay, temp: currentTemp, rain: currentRain},
+  {day: nextDay, temp: nextTemp, rain: nextRain},
+  {day: day3Day, temp: day3Temp, rain: day3Rain},
+  {day: day4Day, temp: day4Temp, rain: day4Rain},
+  {day: day5Day, temp: day5Temp, rain: day5Rain}
+]
 
-// render function to update the DOM with the current weather data
+// Copy the weather array's values into the forecast cards
 function renderWeather() {
-  // update weather data in the DOM
+  // Visit each day object and use its index to choose the matching card
+  weather.forEach((dayWeather, index) => {
+    const card = weatherCards[index];
+    card.day.textContent = dayWeather.day;
+    card.temp.textContent = `Temp: ${dayWeather.temp}°F`;
+    card.rain.textContent = `Rain: ${dayWeather.rain}%`;
+  });
+}
 
-  // weather for each function to update the DOM elements based on the day property
-    weather.forEach((dayWeather, index) => {
-      if (index === 0) {
-        currentDay.textContent = dayWeather.day;
-        currentTemp.textContent = `Temp: ${dayWeather.temp}°F`;
-        currentRain.textContent = `Rain: ${dayWeather.rain}%`;
-      }
-        if (index === 1) {
-        nextDay.textContent = dayWeather.day;
-        nextTemp.textContent = `Temp: ${dayWeather.temp}°F`;
-        nextRain.textContent = `Rain: ${dayWeather.rain}%`;
-      }
-      if (index === 2) {
-        day3Day.textContent = dayWeather.day;
-        day3Temp.textContent = `Temp: ${dayWeather.temp}°F`;
-        day3Rain.textContent = `Rain: ${dayWeather.rain}%`;
-      }
-
-      if (index === 3) {
-        day4Day.textContent = dayWeather.day;
-        day4Temp.textContent = `Temp: ${dayWeather.temp}°F`;
-        day4Rain.textContent = `Rain: ${dayWeather.rain}%`;
-      }
-
-      if (index === 4) {
-        day5Day.textContent = dayWeather.day;
-        day5Temp.textContent = `Temp: ${dayWeather.temp}°F`;
-        day5Rain.textContent = `Rain: ${dayWeather.rain}%`;
-      }
-    
-})
-  }
-
-// grab form and city input elements city input already defined above
+// Get a reference to the search form
 const citySearchForm = document.getElementById("city-search-form");
 
-// add listener to the form for the submit event
+// Run a weather search when the form is submitted
 citySearchForm.addEventListener("submit", async (event) => {
-  event.preventDefault(); // prevent the default form submission behavior 
+  // Keep the browser from reloading the page after form submission
+  event.preventDefault();
 
-  // call the weather function with the city name from the input field
+  // Read the city name and remove spaces from its beginning and end
   const cityName = cityInput.value.trim();
-  try {
-    const forecast = await getWeatherForCity(cityName);
-    console.log(forecast[0]);
-    weather = forecast;
-    renderWeather();
+
+  // Ask the user for a city if the input is empty, then stop the handler
+  if (cityName === "") {
+    alert("Please enter a city name");
+    return;
   }
-  catch (error) {
+  statusMessage.textContent = "Searching for weather data...";
+
+    // disable button while the search is in progress
+    submitButton.disabled = true;
+
+  try {
+    // Fetch the current conditions and five-day forecast for this city
+    const forecast = await getWeatherForCity(cityName);
+
+    
+    // Give the daily forecast array to the renderer and update the cards
+    weather = forecast.forecastDays;
+    renderWeather();
+
+    // Clear the status message after the search is complete
+    statusMessage.textContent = "";
+
+    // Replace the first card's daily high with the current temperature
+    currentTemp.textContent = `Temp: ${forecast.current.temperature_2m}°F`;
+  } catch (error) {
+    // Log the error for debugging and tell the user the search failed
     console.error(error);
-    alert("Error fetching weather data: " + error.message);
+
+    // updates the status message to indicate that the search failed
+    statusMessage.textContent = `Error fetching weather data: ${error.message}`;
+  }
+    finally {
+    // Re-enable the button after the search is complete
+    submitButton.disabled = false;
   }
 });
 
-
+// Render the placeholder forecast when the page first loads
 renderWeather();
 
