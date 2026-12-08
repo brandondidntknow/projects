@@ -28,7 +28,7 @@ h1 {
 }
 
 /* Lay out the search form and its controls */
-#search-form {
+#search-form, #results-container {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -92,7 +92,7 @@ h1 {
 }
 
 /* Style product result cards appended inside the form */
-#search-form > div {
+#result-container {
   flex-basis: 100%;
   padding: 16px;
   border: 1px solid #e2e8f0;
@@ -103,11 +103,11 @@ h1 {
 }
 
 /* Add a small gap above the first result */
-#search-form > div:first-of-type {
+#results-container > div:first-of-type {
   margin-top: 8px;
 }
 
-/* Tighten spacing on small screens */
+/* Tighten spacing on small /screens */
 @media (max-width: 480px) {
   body {
     padding: 28px 14px;

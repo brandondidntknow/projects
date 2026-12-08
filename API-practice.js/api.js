@@ -1,16 +1,27 @@
 // API-practice.js/api.js
 let results = {};
+
+// results container to hold the search results
+const resultsContainer = document.getElementById("results-container");
+
+
+
 // rendering the search form and results container in the HTML function 
 function renderSearchForm() {
-    // grab  the search form container from the HTML
-  const searchFormContainer = document.getElementById("search-form");
 
+  // clear the results container before rendering new results
+  resultsContainer.innerHTML = "";
+  
+  // grabs products from the results object and iterates over them
   results.products.forEach(product => {
     // create a new div element for each product
-    const newDiv = document.createElement("div");
+    const item = document.createElement("div");
     // set the text content of the new div to the product title, description, and price
-    newDiv.textContent = `${product.title} - ${product.description} - $${product.price}`;
-    searchFormContainer.appendChild(newDiv);
+    item.textContent = `${product.title} - ${product.description} - $${product.price}`;
+    // set the class name of the new div to "product"
+    item.className = "product";
+    // append the new div to the results container
+    resultsContainer.appendChild(item);
 });
 }
 
@@ -66,5 +77,5 @@ async function searchRequest(event) {
 }
 
 // add an event listener to the search button to call the searchRequest function when clicked
-const searchButton = document.getElementById("search-form");
-searchButton.addEventListener("submit", searchRequest);
+const searchForm = document.getElementById("search-form");
+searchForm.addEventListener("submit", searchRequest);
