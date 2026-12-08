@@ -1,0 +1,35 @@
+body{
+    padding: 0;
+    margin: 0;
+    min-width:40em;
+    min-height: 70em;
+    color:red;
+}
+/* main container */
+#main-display {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+}
+/* title */
+h1 {
+    text-align: center;
+    font-weight: bold;
+    color: red;
+
+}
+/* form */
+#search-form {
+    display: flex;
+    margin-top:12px;
+    padding: 12px;
+    justify-content: center;
+}
+#search-button {
+    border: solid rgb(114, 64, 139) p2x;
+    border-radius: 20px;
+    margin-left: 5px;
+    background-color: rgb(40, 185, 185);
+}
