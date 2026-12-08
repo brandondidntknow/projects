@@ -29,8 +29,13 @@ function renderSearchForm() {
     item.className = "product";
     //add a detail button inside the new div
     const buttonDetail = document.createElement('button')
-    buttonDetail.class = 'button-detail';
+    buttonDetail.className = 'button-detail';
     buttonDetail.textContent = "Details"
+
+    // event listener for button Detail
+    buttonDetail.addEventListener('click', () => {
+      productCaller(product.id);
+    })
 
     // append to the div
     item.appendChild(buttonDetail);
@@ -144,6 +149,10 @@ async function productCaller(productID) {
 
     // returns title
     console.log(productObj['title']);
+
+    // render title
+    resultsContainer.innerHTML = `ID: ${productObj.id} <br>  Title: ${productObj.title} <br> Description: ${productObj.description}`;
+
 
   }
 
