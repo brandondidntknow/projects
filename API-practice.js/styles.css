@@ -106,6 +106,33 @@ h1 {
 #results-container > div:first-of-type {
   margin-top: 8px;
 }
+/* Lay out the results below the form */
+#results-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  width: min(100%, 680px);
+  margin: 20px auto 0;
+}
+
+/* Style each product card */
+#results-container .product {
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  color: #334155;
+  line-height: 1.6;
+  box-shadow: 0 6px 18px rgb(31 59 92 / 7%);
+}
+
+/* Add a small hover effect to product cards */
+#results-container .product:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 10px 24px rgb(31 59 92 / 12%);
+  transform: translateY(-2px);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
 
 /* Tighten spacing on small /screens */
 @media (max-width: 480px) {
