@@ -1,76 +1,101 @@
-// api practice
+// 1. DOM elements
 
-// main-display (parent container)
+// main display
 const mainDisplay = document.getElementById('main-display');
 
-//search form and child nodes
+//search form elements
 const searchForm = document.getElementById('search-form');
 const searchInput = document.getElementById('search-input');
 const searchBtn = document.getElementById('search-button');
 
-//selection container and child element
-const selectionContainer = document.getElementById('selection-container');
-const movieBtn = document.getElementById('movie-button');
-const tvShowBtn = document.getElementById('tv-show-button');
 
-// messages or status p element
+// status messages
 const statusMessage = document.getElementById('status-message');
 
-// movie result container 
-const movieContainer = document.getElementById('movie-container');
-
-//boolean for type of search
-isMovie = true;
-
-//end-point URLs
-
-// movies   Type: string  Copy link to q  Enter a word or phrase to search on (Search Query)
-const imdbMovieURL = 'https://imdb.iamidiotareyoutoo.com/search?';
-
-//tv shows Type: string  Copy link to q  Enter a word or phrase to search on (Search Query)
-const imdbShowURL = 'https://imdb.iamidiotareyoutoo.com/justwatch?';
-
-//photo get (needs imdbID) as a parameter  (if there is one)
-const photoGetURL = 'https://imdb.iamidiotareyoutoo.com/photo/';
-
-// Search function to get movie or tv-show
-async function searchRequest() {
-    // first check if movie or tv-show
-    //movie branch
-    if (isMovie) {
-        // get input value and trim
-        const movieTerm = searchInput.value.trim();
+// book container
+const bookContainer = document.getElementById('book-container');
 
 
-        //get search parameter
-        const movieSearchPara = new URLSearchParams({
-            q:movieTerm
-        });
+// 2. Prep URL
 
-        // prep url to fetch
-        const movieFetchURL = `${imdbMovieURL}${movieSearchPara}`;
-
-        //fetch url await for response
-        const response = await fetch(movieFetchURL);
-
-        // check response if okay
-        if (!response.ok) {
-            // state error 
-            statusMessage.textContent = `HTTP Error status is: ${response.status}`;
-
-            // log error
-            console.log(response);
-        }
-
-        
+//base url
+const baseURL = ' https://openlibrary.org/search.json?';
 
 
 
+// 3. search request function
+async function searchRequest(event) {
+// grab user input and trim\
+const userInput = searchInput.value.trim();
 
+// put user input into search parameter
+ const searchURLParam = new URLSearchParams({
+    q:userInput
+})
 
-    }
+// final request URL
+const requestURL = `${baseURL}${searchURLParam}`
+
+// fetch the books by title
+const response = await fetch(requestURL);
+
+// make sure response is okay
+if (!response.ok) {
+    console.error(error);
+    statusMessage.textContent = `http status : ${response.status}`;
 }
-    
 
+// grab the result and JSON it
+const data = await response.json();
+console.log(data);
+
+// check if result is null or 0 length  (give status messages No results)
+if (data.length === 0 || data === null) {
+    statusMessage.textContent = "No Results";
+}
+
+// foreach loop to grab the data about the books
+data.forEach(book => {
+ //make a Div class name newDiv 
+ const createdDiv = document.createElement('div');
+ createdDiv.className = 'newDiv';
+
+
+// add data content to textcontent
+createdDiv.textContent = `Title: ${book.title} Author: ${book.author} book ID: ${book.id} Pages: ${book.pages}`;
+
+// make a button  class name new Btn and textcontent = details
+const createdButton = document.createElement('button');
+createdButton.className = "newButton";
+createdButton.textContent = "Details";
+
+// append to container
+bookContainer.append(createdDiv,createdButton)
+
+// add event listener for new button ( add function later)
+createdButton.addEventListener('click',detailSearch);
+    
+});
+}
+
+// 4. detail search function (for detail listener)
+
+async function detailSearch(book) {
+    // book ID
+    const bookID = book.id;
+    //and post added details and clear other div's
+    createdDiv.textContent = `
+    ${book.title}
+    ${book.author}
+    ${book.id}
+    ${book.pages}
+    ${book.publisher}
+    ${book.date}`;
+}
+
+//5.  add event listener for search button with searchRequest
+searchBtn.addEventListener('click',searchRequest);
+
+//6. debug 
 
 
