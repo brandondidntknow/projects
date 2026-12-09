@@ -1,35 +1,245 @@
-body{
-    padding: 0;
-    margin: 0;
-    min-width:40em;
-    min-height: 70em;
-    color:red;
-}
-/* main container */
-#main-display {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    
-}
-/* title */
-h1 {
-    text-align: center;
-    font-weight: bold;
-    color: red;
+/* Google Fonts for an authentic editorial + archival feel */
+@import url('https://googleapis.com');
 
+:root {
+  --paper-bg: #f4efe6;        /* Warm archival cream */
+  --card-bg: #fffdf9;         /* Crisp off-white page */
+  --ink: #18181b;             /* Deep carbon ink */
+  --ink-muted: #52525b;       /* Faded typewriter gray */
+  --terracotta: #d94e34;      /* Bookmark crimson-orange */
+  --terracotta-dark: #b53b24;
+  --sage-tint: #e7ece6;       /* Soft library-card green */
+  --border-ink: 2px solid #18181b;
 }
-/* form */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Subtle dot-grid paper background */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(#d6cfc2 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  line-height: 1.6;
+  padding: 3rem 1.25rem;
+}
+
+#main-display {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Editorial Serif Header with Decorative Rule */
+h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px double var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1::after {
+  content: "ARCHIVE // 01";
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.6rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sage-tint);
+}
+
+/* Tactile Index-Card Search Form */
 #search-form {
-    display: flex;
-    margin-top:12px;
-    padding: 12px;
-    justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: flex-end;
+  background: var(--card-bg);
+  padding: 1.35rem;
+  border: var(--border-ink);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0px var(--ink);
+  margin-bottom: 1.25rem;
 }
+
+#search-form label {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 220px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  gap: 0.45rem;
+}
+
+#search-input {
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+  background-color: var(--paper-bg);
+  border: var(--border-ink);
+  border-radius: 6px;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+#search-input:focus {
+  outline: none;
+  background-color: #ffffff;
+  box-shadow: 3px 3px 0px var(--terracotta);
+}
+
+/* Tactile Push-Button */
 #search-button {
-    border: solid rgb(114, 64, 139) p2x;
-    border-radius: 20px;
-    margin-left: 5px;
-    background-color: rgb(40, 185, 185);
+  padding: 0.75rem 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  background-color: var(--terracotta);
+  border: var(--border-ink);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0px var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s;
+}
+
+#search-button:hover {
+  background-color: var(--terracotta-dark);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+#search-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+/* Status Pill */
+#status-message {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  min-height: 1.5rem;
+  margin-bottom: 1.25rem;
+  padding-left: 0.25rem;
+}
+
+/* Results Stack */
+#book-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Book Slip (.newDiv) — Styled like a vintage library checkout card */
+.newDiv {
+  position: relative;
+  background: var(--card-bg);
+  /* Subtle ruled notebook lines inside the card */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(24, 24, 27, 0.06) 28px
+  );
+  padding: 1.35rem 1.35rem 1.35rem 1.75rem;
+  border: var(--border-ink);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: pre-line;
+  box-shadow: 5px 5px 0px var(--ink);
+  transition: transform 0.15s ease;
+}
+
+/* Red vertical margin line like a classic index card */
+.newDiv::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.85rem;
+  width: 2px;
+  background-color: rgba(217, 78, 52, 0.45);
+}
+
+/* Standalone expanded card in detailSearch */
+.newDiv:last-child {
+  border-bottom: var(--border-ink);
+  border-radius: 10px;
+  padding: 1.75rem 1.75rem 1.75rem 2.1rem;
+  background-color: #fffef9;
+}
+
+/* Bookmark Tab Footer (.newButton) */
+.newButton {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1.35rem;
+  margin-bottom: 1.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background-color: var(--sage-tint);
+  border: var(--border-ink);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 5px 5px 0px var(--ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.newButton::after {
+  content: "READ RECORD →";
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.newButton:hover {
+  background-color: var(--ink);
+  color: var(--card-bg);
+}
+
+.newButton:hover::after {
+  color: #fbbf24;
+}
+
+@media (max-width: 520px) {
+  h1 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  #search-button {
+    width: 100%;
+  }
 }
